@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Форма вакансии — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/employer-vacancy-form.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+    <span class="logo__title">IT-вакансии</span>
+    <span class="logo__subtitle">поиск работы и специалистов</span>
+</a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/employer">Кабинет</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header page-header_compact">
+                <div class="page-header__content">
+                    <h1 class="page-title" id="vacancyFormTitle">Создание вакансии</h1>
+                    <p class="page-subtitle">
+                        Заполните данные вакансии: название, специализацию, описание, требования, условия и формат
+                        работы.
+                    </p>
+                </div>
+            </div>
+
+            <form class="form form-card" id="employerVacancyForm">
+                <h2 class="form-card__title">Основная информация</h2>
+
+                <div class="form-group">
+                    <label for="title">Название вакансии</label>
+                    <input id="title" name="title" type="text" placeholder="Например: Backend Developer">
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">Специализация</label>
+                    <input id="specialization" name="specialization" type="text" placeholder="Например: Backend">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Описание</label>
+                    <textarea id="description" name="description"
+                        placeholder="Опишите вакансию, задачи и проект"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="requirements">Требования</label>
+                    <textarea id="requirements" name="requirements"
+                        placeholder="Опишите требования к кандидату"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="salary">Зарплата</label>
+                    <input id="salary" name="salary" type="text" placeholder="Например: 120000">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Локация</label>
+                    <input id="location" name="location" type="text" placeholder="Например: Remote">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="employmentType">Тип занятости</label>
+                        <select id="employmentType" name="employmentType">
+                            <option value="full_time">Полная занятость</option>
+                            <option value="part_time">Частичная занятость</option>
+                            <option value="internship">Стажировка</option>
+                            <option value="contract">Контракт</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workFormat">Формат работы</label>
+                        <select id="workFormat" name="workFormat">
+                            <option value="office">Офис</option>
+                            <option value="remote">Удалённо</option>
+                            <option value="hybrid">Гибрид</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="button" type="submit">Сохранить вакансию</button>
+                    <a class="button button_secondary" href="/employer/vacancies">← Вернуться к моим вакансиям</a>
+                </div>
+            </form>
+
+            <div class="notice notice_info" id="employerVacancyFormMessage">
+                Заполните форму вакансии и сохраните изменения.
+            </div>
+
+            <section class="panel stack" id="vacancySkillsSection" hidden>
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Навыки вакансии</h2>
+                        <p class="section-description">
+                            После сохранения вакансии добавьте технологии и инструменты, которые требуются кандидату.
+                        </p>
+                    </div>
+                </div>
+
+                <form class="form form-card" id="vacancySkillForm">
+                    <div class="form-group">
+                        <label for="vacancySkillName">Название навыка</label>
+                        <input id="vacancySkillName" name="vacancySkillName" type="text"
+                            placeholder="Например: JavaScript">
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="button" type="submit">Добавить навык</button>
+                    </div>
+                </form>
+
+                <div class="notice notice_info" id="vacancySkillsMessage">
+                    Навыки можно добавлять после создания вакансии.
+                </div>
+
+                <section class="stack" id="vacancySkillsList"></section>
+            </section>
+        </section>
+    </main>
+</body>
+
+</html>

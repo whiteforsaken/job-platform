@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Мои отклики — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/candidate-applications.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+    <span class="logo__title">IT-вакансии</span>
+    <span class="logo__subtitle">поиск работы и специалистов</span>
+</a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/candidate">Кабинет</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header page-header_compact">
+                <div class="page-header__content">
+                    <h1 class="page-title">Мои отклики</h1>
+                    <p class="page-subtitle">
+                        Отслеживайте вакансии, на которые вы откликнулись, дату отправки и текущий статус рассмотрения.
+                    </p>
+                </div>
+            </div>
+
+            <div class="notice notice_info" id="candidateApplicationsMessage">
+                Загрузка откликов...
+            </div>
+
+            <section class="stack" id="candidateApplicationsList"></section>
+
+            <div class="inline-actions">
+                <a class="button button_secondary" href="/candidate">← Вернуться в кабинет</a>
+                <a class="button" href="/vacancies">Найти вакансии</a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

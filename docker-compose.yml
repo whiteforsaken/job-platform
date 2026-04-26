@@ -1,0 +1,43 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: job-platform-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres1
+      POSTGRES_DB: job_platform
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d job_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: job-platform-app
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      JWT_SECRET: my_super_secret_key_12345
+      JWT_EXPIRES_IN: 7d
+      COOKIE_MAX_AGE_MS: 604800000
+      CLIENT_URL: http://localhost:3000
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin12345
+      ADMIN_FULL_NAME: System Administrator
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres1
+      DB_NAME: job_platform
+      DB_DIALECT: postgres
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль кандидата — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/employer-candidate-profile.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+                <span class="logo__title">IT-вакансии</span>
+                <span class="logo__subtitle">поиск работы и специалистов</span>
+            </a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/employer">Кабинет</a>
+                <a href="/employer/candidates">Кандидаты</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header">
+                <div class="page-header__content">
+                    <h1 class="page-title" id="candidateProfileName">Профиль кандидата</h1>
+                    <p class="page-subtitle" id="candidateProfileSpecialization">Загрузка профиля...</p>
+                </div>
+            </div>
+
+            <div class="notice notice_info" id="candidateProfileMessage">
+                Загрузка профиля кандидата...
+            </div>
+
+            <div class="content-grid">
+                <div class="stack">
+                    <section class="panel">
+                        <h2 class="section-title">О кандидате</h2>
+                        <p class="card__text" id="candidateProfileAbout">Загрузка...</p>
+                    </section>
+
+                    <div class="inline-actions">
+                        <a class="button button_secondary" href="/employer/candidates">← Вернуться к поиску
+                            кандидатов</a>
+                    </div>
+                </div>
+
+                <aside class="card">
+                    <h2 class="card__title">Краткая информация</h2>
+
+                    <div class="meta-list">
+                        <div class="meta-list__item">
+                            <span class="meta-list__label">Имя:</span>
+                            <span id="candidateProfileFullName">Загрузка...</span>
+                        </div>
+
+                        <div class="meta-list__item meta-list__item_column">
+                            <span class="meta-list__label">Специализация:</span>
+                            <span id="candidateProfileSpecializationInfo">Загрузка...</span>
+                        </div>
+
+                        <div class="meta-list__item">
+                            <span class="meta-list__label">GitHub:</span>
+                            <span id="candidateProfileGithub">Загрузка...</span>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <h3 class="card__title">Навыки</h3>
+                    <div class="tag-list" id="candidateProfileSkills">
+                        <span class="tag">Загрузка...</span>
+                    </div>
+                </aside>
+            </div>
+
+        </section>
+    </main>
+</body>
+
+</html>

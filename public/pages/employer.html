@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Кабинет работодателя — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/dashboard-guard.js" defer></script>
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+                <span class="logo__title">IT-вакансии</span>
+                <span class="logo__subtitle">поиск работы и специалистов</span>
+            </a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/employer">Кабинет</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header">
+                <div class="page-header__content">
+                    <h1 class="page-title">Рабочая панель работодателя</h1>
+                    <p class="page-subtitle">
+                        Управляйте компанией, вакансиями и подбором кандидатов из одного раздела платформы.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid_2">
+                <article class="card">
+                    <span class="badge badge_published">Компания</span>
+                    <h2 class="card__title">Профиль компании</h2>
+                    <p class="card__text">
+                        Заполните информацию о компании: название, описание и сайт, чтобы вакансии выглядели
+                        доверительно.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/employer/company">Открыть компанию</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge badge_new">Вакансии</span>
+                    <h2 class="card__title">Мои вакансии</h2>
+                    <p class="card__text">
+                        Просматривайте созданные вакансии, редактируйте их, публикуйте или снимайте с публикации.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/employer/vacancies">Управлять вакансиями</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge badge_in_review">Создание</span>
+                    <h2 class="card__title">Новая вакансия</h2>
+                    <p class="card__text">
+                        Создайте вакансию с описанием, требованиями, форматом работы, типом занятости и навыками.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/employer/vacancies/new">Создать вакансию</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge badge_accepted">Кандидаты</span>
+                    <h2 class="card__title">Поиск кандидатов</h2>
+                    <p class="card__text">
+                        Ищите соискателей по специализации и навыкам, чтобы находить подходящих IT-специалистов.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/employer/candidates">Найти кандидатов</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="notice notice_info" id="employerMessage">
+                Начните с заполнения компании, затем создайте вакансию и переходите к просмотру кандидатов и откликов.
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
+

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Вакансии — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/vacancies.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+    <span class="logo__title">IT-вакансии</span>
+    <span class="logo__subtitle">поиск работы и специалистов</span>
+</a>
+
+            <nav class="nav" data-auth-nav>
+                <a href="/vacancies">Вакансии</a>
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header">
+                <div class="page-header__content">
+<h1 class="page-title">IT-вакансии</h1>
+                    <p class="page-subtitle">
+                        Просматривайте опубликованные вакансии, ищите предложения по специализации,
+                        навыкам, формату работы и типу занятости.
+                    </p>
+                </div>
+            </div>
+
+            <form class="form form-grid" id="vacanciesFilterForm">
+                <div class="form-group">
+                    <label for="q">Поиск</label>
+                    <input id="q" name="q" type="text" placeholder="Например: backend, node, junior">
+                </div>
+
+                <div class="form-group">
+                    <label for="skill">Навык</label>
+                    <input id="skill" name="skill" type="text" placeholder="Например: JavaScript">
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">Специализация</label>
+                    <input id="specialization" name="specialization" type="text" placeholder="Например: Backend">
+                </div>
+
+                <div class="form-group">
+                    <label for="work_format">Формат работы</label>
+                    <select id="work_format" name="work_format">
+                        <option value="">Любой</option>
+                        <option value="office">Офис</option>
+                        <option value="remote">Удалённо</option>
+                        <option value="hybrid">Гибрид</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="employment_type">Тип занятости</label>
+                    <select id="employment_type" name="employment_type">
+                        <option value="">Любой</option>
+                        <option value="full_time">Полная занятость</option>
+                        <option value="part_time">Частичная занятость</option>
+                        <option value="internship">Стажировка</option>
+                        <option value="contract">Контракт</option>
+                    </select>
+                </div>
+
+                <div class="form-actions form-group_full">
+                    <button class="button" type="submit">Найти вакансии</button>
+                    <button class="button button_secondary" type="reset">Сбросить фильтры</button>
+                </div>
+            </form>
+
+            <div class="notice notice_info" id="vacanciesMessage">
+                Загрузка вакансий...
+            </div>
+        </section>
+
+        <section class="stack" id="vacanciesList"></section>
+    </main>
+</body>
+
+</html>
+

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Поиск кандидатов — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/employer-candidates.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+    <span class="logo__title">IT-вакансии</span>
+    <span class="logo__subtitle">поиск работы и специалистов</span>
+</a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/employer">Кабинет</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header page-header_compact">
+                <div class="page-header__content">
+                    <h1 class="page-title">Поиск кандидатов</h1>
+                    <p class="page-subtitle">
+                        Ищите соискателей по специализации и навыкам, чтобы быстрее находить подходящих IT-кандидатов.
+                    </p>
+                </div>
+            </div>
+
+            <form class="form search-panel" id="employerCandidatesFilterForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="specialization">Специализация</label>
+                        <input id="specialization" name="specialization" type="text" placeholder="Например: Backend">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skill">Навык</label>
+                        <input id="skill" name="skill" type="text" placeholder="Например: JavaScript">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="button" type="submit">Найти кандидатов</button>
+                    <button class="button button_secondary" type="reset">Сбросить фильтры</button>
+                </div>
+            </form>
+
+            <div class="message" id="employerCandidatesMessage">
+                Загрузка кандидатов...
+            </div>
+
+            <section class="stack" id="employerCandidatesList"></section>
+
+            <div class="inline-actions">
+                <a class="button button_secondary" href="/employer">← Вернуться в кабинет</a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

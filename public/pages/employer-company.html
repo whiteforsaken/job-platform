@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Компания работодателя — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/employer-company.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+                <span class="logo__title">IT-вакансии</span>
+                <span class="logo__subtitle">поиск работы и специалистов</span>
+            </a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/employer">Кабинет</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card employer-company-card">
+            <h1>Компания работодателя</h1>
+
+            <p>
+                Здесь работодатель сможет создать или отредактировать данные своей компании.
+            </p>
+
+            <form class="form" id="employerCompanyForm">
+                <div class="form__group">
+                    <label class="form__label" for="name">Название компании</label>
+                    <input class="form__input" id="name" name="name" type="text" placeholder="Например: IT Company">
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="description">Описание компании</label>
+                    <textarea class="form__textarea" id="description" name="description"
+                        placeholder="Кратко опишите компанию"></textarea>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="website">Сайт компании</label>
+                    <input class="form__input" id="website" name="website" type="url" placeholder="https://example.com">
+                </div>
+
+                <button class="button" type="submit">Сохранить компанию</button>
+            </form>
+
+            <div class="message" id="employerCompanyMessage">
+                Загрузка компании...
+            </div>
+
+            <p>
+                <a href="/employer">← Вернуться в кабинет работодателя</a>
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>

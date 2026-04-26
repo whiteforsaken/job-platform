@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/dashboard-guard.js" defer></script>
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+                <span class="logo__title">IT-вакансии</span>
+                <span class="logo__subtitle">поиск работы и специалистов</span>
+            </a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/admin">Админ-панель</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header">
+                <div class="page-header__content">
+                    <h1 class="page-title">Панель администратора</h1>
+                    <p class="page-subtitle">
+                        Контролируйте пользователей и вакансии, отслеживайте проблемные данные и выполняйте базовую
+                        модерацию
+                        платформы.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid_2">
+                <article class="card">
+                    <span class="badge badge_in_review">Пользователи</span>
+                    <h2 class="card__title">Управление пользователями</h2>
+                    <p class="card__text">
+                        Просматривайте зарегистрированных пользователей, их роли и статус блокировки в системе.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/admin/users">Открыть пользователей</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge badge_archived">Вакансии</span>
+                    <h2 class="card__title">Контроль вакансий</h2>
+                    <p class="card__text">
+                        Просматривайте вакансии, снимайте некорректные публикации и удаляйте проблемные записи.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/admin/vacancies">Открыть вакансии</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="notice notice_info" id="adminMessage">
+                Используйте административные разделы для базового контроля пользователей и опубликованных вакансий.
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
+

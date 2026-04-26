@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Навыки соискателя — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/candidate-skills.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+                <span class="logo__title">IT-вакансии</span>
+                <span class="logo__subtitle">поиск работы и специалистов</span>
+            </a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/candidate">Кабинет</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header">
+                <div class="page-header__content">
+                    <h1 class="page-title">Навыки</h1>
+                    <p class="page-subtitle">
+                        Добавляйте технологии, языки программирования и инструменты, которые описывают ваш IT-профиль.
+                    </p>
+                </div>
+            </div>
+
+            <form class="form form-card" id="candidateSkillForm">
+                <h2 class="form-card__title">Добавить навык</h2>
+
+                <div class="form-group">
+                    <label for="skillName">Название навыка</label>
+                    <input id="skillName" name="skillName" type="text" placeholder="Например: JavaScript">
+                    <p class="help-text">
+                        Навыки используются в профиле соискателя и помогают работодателям находить подходящих
+                        кандидатов.
+                    </p>
+                </div>
+
+                <div class="form-actions">
+                    <button class="button" type="submit">Добавить навык</button>
+                    <a class="button button_secondary" href="/candidate">← Вернуться в кабинет</a>
+                </div>
+            </form>
+
+            <div class="notice notice_info" id="candidateSkillsMessage">
+                Загрузка навыков...
+            </div>
+
+            <section class="stack" id="candidateSkillsList"></section>
+        </section>
+    </main>
+</body>
+
+</html>

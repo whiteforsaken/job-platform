@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+    <span class="logo__title">IT-вакансии</span>
+    <span class="logo__subtitle">поиск работы и специалистов</span>
+</a>
+
+            <nav class="nav" data-auth-nav>
+                <a href="/vacancies">Вакансии</a>
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card hero-card">
+            <div class="stack">
+<div class="page-header__content">
+                    <h1 class="page-title">Платформа для поиска IT-вакансий и подбора специалистов</h1>
+
+                    <p class="page-subtitle">
+                        Сервис объединяет соискателей, работодателей и администратора: кандидаты ищут вакансии
+                        и отправляют отклики, компании публикуют предложения и работают с кандидатами,
+                        а администратор контролирует пользователей и вакансии.
+                    </p>
+                </div>
+
+                <div class="inline-actions">
+                    <a class="button" href="/vacancies">Перейти к вакансиям</a>
+                    <a class="button button_secondary" href="/register">Создать аккаунт</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="card stack">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Для кого предназначена платформа</h2>
+                    <p class="section-description">
+                        Проект объединяет три роли и показывает полный цикл работы с IT-вакансиями:
+                        от поиска и отклика до публикации вакансии и обработки кандидатов.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid_3">
+                <article class="card">
+                    <span class="badge badge_new">Соискатель</span>
+                    <h3 class="card__title">Ищет работу и отслеживает отклики</h3>
+                    <p class="card__text">
+                        Создаёт профиль-резюме, добавляет навыки, просматривает вакансии,
+                        сохраняет интересные предложения и следит за статусами откликов.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="badge badge_published">Работодатель</span>
+                    <h3 class="card__title">Публикует вакансии и подбирает кандидатов</h3>
+                    <p class="card__text">
+                        Создаёт компанию, управляет вакансиями, просматривает отклики,
+                        меняет статусы кандидатов и использует поиск по базе соискателей.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="badge badge_in_review">Администратор</span>
+                    <h3 class="card__title">Контролирует пользователей и вакансии</h3>
+                    <p class="card__text">
+                        Просматривает данные системы, блокирует проблемных пользователей,
+                        снимает вакансии с публикации и удаляет некорректные записи.
+                    </p>
+                </article>
+            </div>
+
+        </section>
+    </main>
+</body>
+
+</html>
+

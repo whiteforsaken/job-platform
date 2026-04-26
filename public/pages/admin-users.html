@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователи — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/admin-users.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+    <span class="logo__title">IT-вакансии</span>
+    <span class="logo__subtitle">поиск работы и специалистов</span>
+</a>
+
+            <nav class="nav">
+                <a href="/admin">Админ-панель</a>
+                <a href="/admin/users">Пользователи</a>
+                <a href="/admin/vacancies">Вакансии</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header page-header_compact">
+                <div class="page-header__content">
+                    <h1 class="page-title">Пользователи</h1>
+                    <p class="page-subtitle">
+                        Просматривайте пользователей системы, их роли и текущий статус доступа.
+                    </p>
+                </div>
+            </div>
+
+            <div class="notice notice_info" id="adminUsersMessage">
+                Загрузка пользователей...
+            </div>
+
+            <section class="stack" id="adminUsersList"></section>
+
+            <div class="inline-actions">
+                <a class="button button_secondary" href="/admin">← Вернуться в админ-панель</a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

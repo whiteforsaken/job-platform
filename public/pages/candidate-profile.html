@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль соискателя — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/candidate-profile.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+                <span class="logo__title">IT-вакансии</span>
+                <span class="logo__subtitle">поиск работы и специалистов</span>
+            </a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/candidate">Кабинет</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack">
+            <div class="page-header">
+                <div class="page-header__content">
+                    <h1 class="page-title">Профиль / резюме</h1>
+                    <p class="page-subtitle">
+                        Заполните специализацию, информацию о себе и GitHub-профиль.
+                    </p>
+                </div>
+            </div>
+
+            <form class="form form-card" id="candidateProfileForm">
+                <h2 class="form-card__title">Основная информация</h2>
+
+                <div class="form-group">
+                    <label for="specialization">Специализация</label>
+                    <input id="specialization" name="specialization" type="text"
+                        placeholder="Например: Backend-разработчик">
+                    <p class="help-text">
+                        Укажите направление, по которому работодатели смогут найти ваш профиль.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="about">О себе</label>
+                    <textarea id="about" name="about"
+                        placeholder="Кратко опишите опыт, интересы, стек технологий и карьерные цели"></textarea>
+                    <p class="help-text">
+                        Этот текст помогает работодателю быстрее понять ваш опыт и профессиональные интересы.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="githubLink">GitHub</label>
+                    <input id="githubLink" name="githubLink" type="url" placeholder="https://github.com/example">
+                    <p class="help-text">
+                        Ссылка на GitHub усиливает профиль, особенно для IT-вакансий и технического подбора.
+                    </p>
+                </div>
+
+                <div class="form-actions">
+                    <button class="button" type="submit">Сохранить профиль</button>
+                    <a class="button button_secondary" href="/candidate">← Вернуться в кабинет</a>
+                </div>
+            </form>
+
+            <div class="notice notice_info" id="candidateProfileMessage">
+                Загрузка профиля...
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

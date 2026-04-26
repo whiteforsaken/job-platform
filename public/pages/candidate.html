@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Кабинет соискателя — IT Job Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/dashboard-guard.js" defer></script>
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="logo logo_brand" href="/">
+                <span class="logo__title">IT-вакансии</span>
+                <span class="logo__subtitle">поиск работы и специалистов</span>
+            </a>
+
+            <nav class="nav">
+                <a href="/vacancies">Вакансии</a>
+                <a href="/candidate">Кабинет</a>
+                <button class="button button_secondary" type="button" onclick="logout()">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card stack candidate-dashboard">
+            <div class="page-header page-header_compact">
+                <div class="page-header__content">
+                    <h1 class="page-title">Кабинет соискателя</h1>
+                    <p class="page-subtitle">
+                        Управляйте профилем, навыками, избранными вакансиями и откликами в одном месте.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid_2">
+                <article class="card">
+                    <span class="badge badge_new">Профиль</span>
+                    <h2 class="card__title">Профиль / резюме</h2>
+                    <p class="card__text">
+                        Заполните специализацию, описание опыта и ссылку на GitHub, чтобы работодатель видел вашу
+                        анкету.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/candidate/profile">Открыть профиль</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge badge_published">Навыки</span>
+                    <h2 class="card__title">Навыки соискателя</h2>
+                    <p class="card__text">
+                        Добавьте технологии и инструменты, которые помогут работодателю найти вас в базе кандидатов.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/candidate/skills">Управлять навыками</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge badge_in_review">Избранное</span>
+                    <h2 class="card__title">Избранные вакансии</h2>
+                    <p class="card__text">
+                        Сохраняйте интересные вакансии, чтобы быстро вернуться к ним перед отправкой отклика.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/candidate/favorites">Смотреть избранное</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge badge_accepted">Отклики</span>
+                    <h2 class="card__title">Мои отклики</h2>
+                    <p class="card__text">
+                        Отслеживайте отправленные отклики и текущие статусы рассмотрения у работодателей.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/candidate/applications">Перейти к откликам</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="notice notice_info" id="candidateMessage">
+                Начните с заполнения профиля и навыков, затем переходите к поиску вакансий и отправке откликов.
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
+
