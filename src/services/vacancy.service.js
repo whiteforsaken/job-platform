@@ -1,4 +1,4 @@
-﻿const { Vacancy, Company, Skill, VacancySkill } = require('../../models');
+const { Vacancy, Company, Skill, VacancySkill } = require('../../models');
 const { Op, fn, col, where: sequelizeWhere } = require('sequelize');
 
 const ALLOWED_EMPLOYMENT_TYPES = [
@@ -237,7 +237,7 @@ async function getPublishedVacancyById(vacancyId) {
     });
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }
@@ -299,7 +299,7 @@ async function addSkillToMyVacancy(userId, vacancyId, skillData = {}) {
     });
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }
@@ -357,7 +357,7 @@ async function removeSkillFromMyVacancy(userId, vacancyId, skillId) {
     });
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }
@@ -397,7 +397,7 @@ async function publishMyVacancy(userId, vacancyId) {
     });
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }
@@ -427,7 +427,7 @@ async function unpublishMyVacancy(userId, vacancyId) {
     });
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }
@@ -457,7 +457,7 @@ async function updateMyVacancy(userId, vacancyId, updateData = {}) {
     });
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }

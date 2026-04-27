@@ -1,4 +1,4 @@
-﻿const { Application, CandidateProfile, Vacancy, Company, User, Skill } = require('../../models');
+const { Application, CandidateProfile, Vacancy, Company, User, Skill } = require('../../models');
 
 async function createApplication(userId, vacancyId) {
     const profile = await CandidateProfile.findOne({
@@ -19,7 +19,7 @@ async function createApplication(userId, vacancyId) {
     });
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }
@@ -32,7 +32,7 @@ async function createApplication(userId, vacancyId) {
     });
 
     if (existingApplication) {
-        const error = new Error('Application already exists');
+        const error = new Error('Вы уже откликнулись на эту вакансию');
         error.status = 400;
         throw error;
     }
@@ -100,7 +100,7 @@ async function getApplicationsForMyVacancy(userId, vacancyId) {
     });
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }

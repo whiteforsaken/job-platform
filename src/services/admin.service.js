@@ -1,4 +1,4 @@
-﻿const { User, Vacancy, Company } = require('../../models');
+const { User, Vacancy, Company } = require('../../models');
 
 async function getAllUsers() {
     return User.findAll({
@@ -47,7 +47,7 @@ async function unpublishVacancyById(vacancyId) {
     const vacancy = await Vacancy.findByPk(vacancyId);
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }
@@ -62,7 +62,7 @@ async function deleteVacancyById(vacancyId) {
     const vacancy = await Vacancy.findByPk(vacancyId);
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }

@@ -1,4 +1,4 @@
-﻿const { FavoriteVacancy, Vacancy, Company } = require('../../models');
+const { FavoriteVacancy, Vacancy, Company } = require('../../models');
 
 async function addFavoriteVacancy(userId, vacancyId) {
     const vacancy = await Vacancy.findOne({
@@ -9,7 +9,7 @@ async function addFavoriteVacancy(userId, vacancyId) {
     });
 
     if (!vacancy) {
-        const error = new Error('Vacancy not found');
+        const error = new Error('Вакансия не найдена');
         error.status = 404;
         throw error;
     }
@@ -22,7 +22,7 @@ async function addFavoriteVacancy(userId, vacancyId) {
     });
 
     if (existingFavorite) {
-        const error = new Error('Vacancy already added to favorites');
+        const error = new Error('Вакансия уже добавлена в избранное');
         error.status = 400;
         throw error;
     }
@@ -66,7 +66,7 @@ async function removeFavoriteVacancy(userId, vacancyId) {
     });
 
     if (!favorite) {
-        const error = new Error('Favorite vacancy not found');
+        const error = new Error('Вакансия не найдена в избранном');
         error.status = 404;
         throw error;
     }
